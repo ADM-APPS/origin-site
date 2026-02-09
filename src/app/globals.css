@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #6C5CE7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dot matrix pattern */
+.dot-grid {
+  background-image: radial-gradient(circle, #0a0a0a 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dot-grid-light {
+  background-image: radial-gradient(circle, rgba(10,10,10,0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dot-grid-dark {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Animated counter */
+@property --num {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+
+.counter-animate {
+  transition: --num 2s ease-out;
+  counter-reset: num var(--num);
+}
+
+.counter-animate::after {
+  content: counter(num);
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Fade in on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FAQ accordion */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+.faq-answer.open {
+  max-height: 400px;
+}
+
+/* Smooth button hover */
+.btn-primary {
+  @apply inline-flex items-center gap-2 bg-black text-white px-8 py-4 text-sm font-medium uppercase tracking-wider transition-all duration-300;
+}
+
+.btn-primary:hover {
+  @apply bg-neutral-800 gap-3;
+}
+
+.btn-outline {
+  @apply inline-flex items-center gap-2 border border-neutral-300 text-black px-8 py-4 text-sm font-medium uppercase tracking-wider transition-all duration-300;
+}
+
+.btn-outline:hover {
+  @apply border-black gap-3;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: white;
+}
